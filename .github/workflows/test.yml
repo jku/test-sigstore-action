@@ -1,0 +1,18 @@
+on:
+  workflow_dispatch:
+
+name: test
+
+permissions: {}
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - name: Build step
+        run: echo "build result example" > file.txt
+      - uses: sigstore/gh-action-sigstore-python@v3.3.0
+        with:
+          inputs: file.txt
